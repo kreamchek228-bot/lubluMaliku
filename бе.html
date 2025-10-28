@@ -1,0 +1,267 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Для Малека -- тёплые фразы и мини-игры</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+    :root{
+      --bg1:#0f1724;
+      --bg2:#071233;
+      --card:#0b1220;
+      --accent:#ff7aa2;
+      --accent2:#ffd166;
+      --muted:#9fb3c8;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:#eaf3ff;
+      background:radial-gradient(1200px 600px at 10% 10%, #0b1b2e 0%, var(--bg1) 30%, var(--bg2) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .wrap{
+      width:100%;
+      max-width:980px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      box-shadow:0 14px 50px rgba(2,6,23,0.75);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    header{display:flex;gap:14px;align-items:center;padding:18px 22px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .logo{
+      width:64px;height:64px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#ffb3d1);
+      display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 6px 20px rgba(255,122,160,0.08);
+    }
+    h1{margin:0;font-size:20px;letter-spacing:0.2px}
+    .sub{color:var(--muted);font-size:13px;margin-top:4px}
+    main{display:grid;grid-template-columns:1fr 420px;gap:18px;padding:20px}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+      padding:14px;border-radius:12px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.01);
+      border:1px solid rgba(255,255,255,0.01);
+    }
+    .phrase-area{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;min-height:220px}
+    .phrase{
+      min-height:110px;padding:18px;border-radius:12px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;text-align:center;
+      transition:transform .16s ease,opacity .16s ease;
+    }
+    .btn{
+      background:linear-gradient(90deg,var(--accent),#ffb199);
+      border:none;padding:12px 18px;border-radius:12px;font-weight:700;color:#071027;cursor:pointer;
+      box-shadow:0 10px 30px rgba(255,122,160,0.12);transition:transform .12s ease,box-shadow .12s;
+    }
+    .btn:active{transform:translateY(2px)}
+    .btn.secondary{background:linear-gradient(90deg,#9be7ff,#ffd166);color:#071027}
+    .small{font-size:13px;color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);font-size:13px;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+    /* game 1 */
+    .game{display:flex;flex-direction:column;gap:10px;align-items:center}
+    .board{width:100%;height:200px;border-radius:12px;background:linear-gradient(180deg,#071b2a,#041423);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.02)}
+    .heart{position:absolute;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;user-select:none;transform:translate(-50%,-50%);transition:transform .12s ease;box-shadow:0 8px 20px rgba(0,0,0,0.35)}
+    .score{font-weight:700;font-size:16px}
+    .win{padding:12px;border-radius:12px;background:linear-gradient(90deg,#ffd166,#ff7aa2);color:#071027;font-weight:700;text-align:center}
+
+    /* game 2: bubbles */
+    .board2{width:100%;height:160px;border-radius:12px;background:linear-gradient(180deg,#08202a,#03171a);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+    .bubble{position:absolute;bottom:-80px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;user-select:none;box-shadow:0 8px 20px rgba(0,0,0,0.3);animation:rise linear forwards}
+    @keyframes rise { to { transform: translateY(-320px); opacity:0.95 } }
+
+    /* subtle helpers */
+    .muted{color:var(--muted)}
+    footer{padding:12px 20px;border-top:1px solid rgba(255,255,255,0.03);display:flex;justify-content:center;align-items:center}
+    .credits{color:var(--muted);font-size:13px}
+    @media(max-width:900px){main{grid-template-columns:1fr;}.logo{display:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap" role="application" aria-label="Подарок Малеке">
+    <header>
+      <div class="logo" aria-hidden>🦆</div>
+      <div>
+        <h1>Малечка -- тёплые фразы</h1>
+        <div class="sub">Нажми кнопку, чтобы получить фразу. Внизу -- мини-игры для настроения.</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="phrTitle">
+        <div class="phrase-area">
+          <div id="phrTitle" class="muted" style="font-size:13px;">Фраза</div>
+          <div id="phrase" class="phrase" aria-live="polite">Нажми «Пошли фразу» -- и появится новая милота 💖</div>
+
+          <div style="display:flex;gap:10px;align-items:center">
+            <button id="nextBtn" class="btn" aria-label="Показать фразу">Пошли фразу</button>
+            <div class="small">Каждое нажатие -- новая фраза</div>
+            <button id="shuffleBtn" class="pill" aria-label="Перемешать фразы" style="margin-left:6px">Перемешать</button>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card game" style="margin-bottom:12px" aria-labelledby="g1">
+          <div id="g1" class="score">Счёт: <span id="score">0</span></div>
+          <div class="board" id="board" role="region" aria-label="Поле сердца"></div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button id="startGame" class="btn">Старт</button>
+            <button id="resetGame" class="btn secondary">Сброс</button>
+          </div>
+          <div id="winBox" style="margin-top:8px;display:none" class="win" role="status">Ура! Ты поймал(а) все сердечки 💖</div>
+        </div>
+
+        <div class="card game" aria-labelledby="g2">
+          <div id="g2" style="display:flex;justify-content:space-between;width:100%;align-items:center">
+            <div class="score">Пузыри: <span id="score2">0</span></div>
+            <div class="small">Поймай 15 пузырей</div>
+          </div>
+          <div class="board2" id="board2" role="region" aria-label="Поле пузырей"></div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button id="startGame2" class="btn">Старт пузыри</button>
+            <button id="resetGame2" class="btn secondary">Сброс</button>
+          </div>
+          <div id="winBox2" style="margin-top:8px;display:none" class="win" role="status">Круто! Ты лопнула все пузыри 🎉</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="credits">С любовью ❤️</div>
+    </footer>
+  </div>
+
+  <script>
+    // Набор фраз (без упоминаний о стиле)
+    const phrases = [
+      'люблю тебя пись','мва мва','ты мая радашт','ты такая хряка люблю тебя','моя радость',
+      'моя булочка','пися письная ты','моя утка 🦆','ты мой бублик','ты моё солнышко',
+      'ты моя варежка, люблю','милая хрюня, люблю','ты моя крошка','ты моя горошинка',
+      'моя маленькая радость','ты -- моё тепло','моя ватрушка, люблю','ты моя пушистика',
+      'сладкая моя, обожаю','мой котик, моя радость','ты хрюка хрюковна','хихиих ты очень хря',
+      'хачу тибя😈','тв пупуся','тв ридюка бубкавна','беее','моя мягкая улыбка',
+      'ты мой маленький кайф','обожаю твой смех','пусть всегда будет ты'
+    ];
+
+    let pool = [...phrases];
+    const phraseEl = document.getElementById('phrase');
+    const nextBtn = document.getElementById('nextBtn');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+
+    function pickPhrase(){
+      if(pool.length === 0) pool = [...phrases];
+      const idx = Math.floor(Math.random()*pool.length);
+      return pool.splice(idx,1)[0];
+    }
+
+    function showPhrase(t){
+      phraseEl.style.opacity = 0;
+      phraseEl.style.transform = 'translateY(6px)';
+      setTimeout(()=>{
+        phraseEl.textContent = t;
+        phraseEl.style.opacity = 1;
+        phraseEl.style.transform = 'translateY(0)';
+      },120);
+    }
+
+    nextBtn.addEventListener('click', ()=>{ showPhrase(pickPhrase()); });
+    shuffleBtn.addEventListener('click', ()=>{ pool = shuffleArray([...phrases]); alert('Фразы перемешаны!'); });
+
+    function shuffleArray(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+
+    // init: показать фразу при загрузке
+    setTimeout(()=>{ showPhrase(pickPhrase()); },300);
+
+    // --- Игра 1: ловим сердечки ---
+    const board = document.getElementById('board');
+    const startGame = document.getElementById('startGame');
+    const resetGame = document.getElementById('resetGame');
+    const scoreEl = document.getElementById('score');
+    const winBox = document.getElementById('winBox');
+    let score = 0;
+    let gameInterval = null;
+
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = '❤';
+      const x = rand(6,94);
+      const y = rand(10,86);
+      h.style.left = x + '%';
+      h.style.top = y + '%';
+      h.addEventListener('click', ()=>{
+        score++;
+        scoreEl.textContent = score;
+        h.style.transform = 'scale(1.4)';
+        setTimeout(()=>{ if(h.parentNode) h.parentNode.removeChild(h); checkWin1(); },150);
+      });
+      board.appendChild(h);
+      setTimeout(()=>{ if(h.parentNode){ h.parentNode.removeChild(h); } },2800);
+    }
+
+    function checkWin1(){ if(score >= 8){ winBox.style.display = 'block'; stopHearts(); } }
+    function startHearts(){ stopHearts(); score = 0; scoreEl.textContent = score; winBox.style.display='none'; gameInterval = setInterval(spawnHeart,700); for(let i=0;i<3;i++) setTimeout(spawnHeart, i*200); }
+    function stopHearts(){ if(gameInterval) clearInterval(gameInterval); gameInterval=null; board.innerHTML=''; }
+    function resetHearts(){ stopHearts(); score=0; scoreEl.textContent=0; winBox.style.display='none'; }
+
+    startGame.addEventListener('click', startHearts);
+    resetGame.addEventListener('click', resetHearts);
+
+    // --- Игра 2: пузыри ---
+    const board2 = document.getElementById('board2');
+    const startGame2 = document.getElementById('startGame2');
+    const resetGame2 = document.getElementById('resetGame2');
+    const score2El = document.getElementById('score2');
+    const winBox2 = document.getElementById('winBox2');
+    let score2 = 0;
+    let bubbleInterval = null;
+    let bubbleCount = 0;
+    const BUBBLES_TO_WIN = 15;
+
+    function spawnBubble(){
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      b.textContent = '💧';
+      const colors = ['#ffd6e0','#bfefff','#ffdcb3','#d6ffde','#f5d1ff','#ffd1f0'];
+      b.style.background = colors[Math.floor(Math.random()*colors.length)];
+      b.style.left = rand(4,92) + '%';
+      b.style.animationDuration = (4+Math.random()*3) + 's';
+      b.addEventListener('click', ()=>{
+        score2++;
+        score2El.textContent = score2;
+        b.style.transform = 'scale(1.3)';
+        b.style.opacity = '0.15';
+        setTimeout(()=>{ if(b.parentNode) b.parentNode.removeChild(b); checkWin2(); },150);
+      });
+      b.addEventListener('animationend', ()=>{ if(b.parentNode) b.parentNode.removeChild(b); });
+      board2.appendChild(b);
+      bubbleCount++;
+      if(bubbleCount > 40){
+        const first = board2.querySelector('.bubble');
+        if(first) first.remove();
+      }
+    }
+
+    function checkWin2(){ if(score2 >= BUBBLES_TO_WIN){ winBox2.style.display='block'; stopBubbles(); } }
+    function startBubbles(){ stopBubbles(); score2=0; score2El.textContent=0; winBox2.style.display='none'; bubbleInterval = setInterval(spawnBubble,600); for(let i=0;i<3;i++) setTimeout(spawnBubble, i*250); }
+    function stopBubbles(){ if(bubbleInterval) clearInterval(bubbleInterval); bubbleInterval=null; board2.innerHTML=''; bubbleCount=0; }
+    function resetBubbles(){ stopBubbles(); score2=0; score2El.textContent=0; winBox2.style.display='none'; }
+
+    startGame2.addEventListener('click', startBubbles);
+    resetGame2.addEventListener('click', resetBubbles);
+  </script>
+</body>
+</html>
